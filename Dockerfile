@@ -1,17 +1,7 @@
-# Use a small Python container
-FROM python:3.9-slim
-
-# Make a directory for our app
+FROM python:3.10-slim
 WORKDIR /app
-
-# Copy our files
-COPY . .
-
-# Install ingredients
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
-# Open the door (port)
-EXPOSE 3000
-
-# Start the app
+COPY . .
+EXPOSE 8080
 CMD ["python", "app.py"]
